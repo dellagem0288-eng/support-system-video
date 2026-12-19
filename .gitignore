@@ -17,6 +17,7 @@ studio/node_modules/
 # Build & Render outputs
 out/
 studio/out/
+studio/public/audio/
 payload.json
 studio/payload.json
 
