@@ -103,11 +103,13 @@ jobs:
           echo "Ukuran video: $(stat -c%s "$FILE") byte"
           TIMESTAMP=$(date -u +%Y%m%d-%H%M)
           FILE_NAME="support-system-9x16-${TIMESTAMP}.mp4"
+          base64 -w 0 "$FILE" > video.b64
           jq -n \
             --arg secret "RAHASIA_SUPPORT_SYSTEM_2026" \
             --arg fileName "$FILE_NAME" \
-            --arg fileBase64 "$(base64 -w 0 "$FILE")" \
+            --rawfile fileBase64 video.b64 \
             '{secret: $secret, fileName: $fileName, fileBase64: $fileBase64}' > payload.json
+          rm -f video.b64
           HTTP_CODE=$(curl -sS -L -o response.json -w "%{http_code}" \
             --max-time 300 \
             -X POST -H "Content-Type: application/json" \
