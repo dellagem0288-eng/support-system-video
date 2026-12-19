@@ -1,0 +1,12 @@
+{
+  "name": "gravity-video-studio",
+  "displayName": "GRAVITY Video Studio",
+  "version": "2.3.0",
+  "description": "Unified GRAVITY Video Studio (v2.3.0): 16 Antigravity Skills, 2 Agents, 1 Orchestrator Rules, ditambah Remotion Studio Proyek Siap Render (studio/ SupportSystem916 + SpinningCoinWatermark + 11 Modul Produksi), Cloud Render GitHub Actions otomatis, dan Webhook Google Apps Script ke Google Drive.",
+  "author": "GRAVITY Video Studio — Support System Bos Amang",
+  "suggestedPrompts": [
+    "Buatkan video panjang 1 menit dari naskah pakai klip stok Pixabay gratis",
+    "Potong link YouTube ini jadi Reels 60 detik lengkap dengan subtitle karaoke",
+    "Riset tren Reels terbaru dan usulkan 3 ide konten untuk kita coba"
+  ]
+}

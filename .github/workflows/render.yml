@@ -1,0 +1,65 @@
+name: Render Remotion ke Google Drive
+
+on:
+  workflow_dispatch:
+    inputs:
+      brandTitle:
+        description: 'Judul Utama di Video'
+        required: true
+        default: 'SUPPORT SYSTEM'
+      tagline:
+        description: 'Tagline di Bawah Judul'
+        required: true
+        default: 'SOLID • RELIABLE • INTEGRATED'
+      showCoinWatermark:
+        description: 'Tampilkan Watermark Koin 3D Berputar di Pojok?'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  render-and-upload:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - name: Checkout Unified GRAVITY Video Studio
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: studio/package.json
+
+      - name: Install Dependencies & Buat Audio SFX
+        run: |
+          npm install
+          npm run sfx
+
+      - name: Render MP4 Kualitas Tinggi (1080x1920)
+        env:
+          BRAND_TITLE: ${{ inputs.brandTitle || 'SUPPORT SYSTEM' }}
+          TAGLINE: ${{ inputs.tagline || 'SOLID • RELIABLE • INTEGRATED' }}
+          SHOW_COIN: ${{ inputs.showCoinWatermark || false }}
+        run: |
+          PROPS_JSON=$(jq -nc             --arg logoFileName "logo.jpg"             --arg brandTitle "$BRAND_TITLE"             --arg tagline "$TAGLINE"             --arg accentColor "#F5B942"             --argjson showCoinWatermark "${SHOW_COIN}"             '{logoFileName: $logoFileName, brandTitle: $brandTitle, tagline: $tagline, accentColor: $accentColor, enableAudio: true, masterVolume: 0.9, showCoinWatermark: $showCoinWatermark, showSafeZoneGuide: false}')
+          npx remotion render src/index.ts SupportSystem916 out/support-system-9x16.mp4             --codec=h264 --crf=18 --audio-bitrate=256k             --props="$PROPS_JSON"
+
+      - name: Kirim Otomatis Hasil MP4 ke Google Drive via Apps Script
+        if: env.WEBHOOK_URL != ''
+        env:
+          WEBHOOK_URL: ${{ secrets.GDRIVE_WEBHOOK_URL }}
+        run: |
+          BASE64_VIDEO=$(base64 -w 0 out/support-system-9x16.mp4)
+          TIMESTAMP=$(date +%Y%m%d-%H%M)
+          jq -n             --arg secret "RAHASIA_SUPPORT_SYSTEM_2026"             --arg fileName "support-system-9x16-${TIMESTAMP}.mp4"             --arg fileBase64 "$BASE64_VIDEO"             '{secret: $secret, fileName: $fileName, fileBase64: $fileBase64}' > payload.json
+          curl -sL -X POST -H "Content-Type: application/json" -d @payload.json "$WEBHOOK_URL"
+
+      - name: Simpan Cadangan Video di GitHub Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: support-system-9x16-mp4
+          path: studio/out/support-system-9x16.mp4

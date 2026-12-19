@@ -1,0 +1,27 @@
+# Secrets & local credentials
+.env
+.env.*
+*.key
+key.txt
+credentials.json
+token.json
+
+# Python & Node caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+studio/node_modules/
+
+# Build & Render outputs
+out/
+studio/out/
+payload.json
+studio/payload.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

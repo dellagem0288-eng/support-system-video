@@ -1,0 +1,30 @@
+{
+  "name": "support-system-remotion",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "sfx": "node scripts/generate-sfx.mjs",
+    "dev": "npm run sfx && remotion studio",
+    "qa": "npm run sfx && remotion still src/index.ts SupportSystem916 out/qa-01-intro.png --frame=85 && remotion still src/index.ts SupportSystem916 out/qa-02-terminal.png --frame=200 && remotion still src/index.ts SupportSystem916 out/qa-03-metrics.png --frame=340",
+    "render": "npm run sfx && remotion render src/index.ts SupportSystem916 out/support-system-9x16.mp4",
+    "render:hq": "npm run sfx && remotion render src/index.ts SupportSystem916 out/support-system-9x16-hq.mp4 --codec=h264 --crf=17 --audio-bitrate=320k"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.242",
+    "@remotion/cli": "4.0.242",
+    "@remotion/google-fonts": "4.0.242",
+    "@remotion/media-utils": "4.0.242",
+    "@remotion/paths": "4.0.242",
+    "@remotion/zod-types": "4.0.242",
+    "lucide-react": "^0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
